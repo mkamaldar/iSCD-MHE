@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "iSCD-MHE: scripts for Jacobian-free moving-horizon estimation with iterated state- and control-dependent quadratic programs"
+type: software
+authors:
+  - family-names: Kamaldar
+    given-names: Mohammadreza
+    orcid: "https://orcid.org/0000-0002-4774-9794"
+    affiliation: "University of South Alabama"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Jacobian-Free Moving-Horizon Estimation via Iterated State- and Control-Dependent Quadratic Programs"
+  authors:
+    - family-names: Kamaldar
+      given-names: Mohammadreza
+      orcid: "https://orcid.org/0000-0002-4774-9794"
+  year: 2026
+  url: "https://drive.google.com/file/d/1MQ9B1RT5B15OVpDgZ0rfYzaiQCFIJofa/view?usp=sharing"

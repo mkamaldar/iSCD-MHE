@@ -1,0 +1,7 @@
+Figure 4: 15 curves with [120, 121] points
+  iSCD-MHE, k=1..120: largest difference 1.08e-03 m, 7.98e-04 m/s
+  N-MHE, k=1..120: largest difference 1.62e-03 m, 6.26e-04 m/s
+Figure 5: 8 curves with [61] points
+  constrained, k=1..60: largest difference 6.82e-04 atm, 6.67e-04 atm
+  unconstrained, k=1..60: largest difference 8.98e-05 atm, 7.79e-05 atm
+PASS all differences are below 2e-3, the resolution of the EPS coordinates is about 1e-3

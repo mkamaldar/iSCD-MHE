@@ -1,0 +1,25 @@
+PASS (27) equals (29) with q_a | max relative difference 2.3e-10
+PASS Prop. 5(i) with q_a on 4000 random sequences
+PASS Prop. 5(ii): p above (55) yields (C1)
+PASS q_a=0: common lower bound of P_2..P_{l+1} is less than (55) | 1057 sequences, largest ratio 0.237
+PASS Prop. 6, left inequality of (56): (55) exceeds c_p+(1+sigma^2) qbar | smallest ratio 1.308
+PASS Prop. 6, right inequality of (56): common lower bound of P_2..P_{l+1} is below c_p+(1+sigma^2)(qbar+q_a) | largest ratio 0.502
+PASS Proof of Prop. 6: telescoping identity | max relative difference 4.1e-10
+PASS (45) equals its equivalent form with the auxiliary symbol psi | max relative difference 4.4e-16
+PASS Proof of Prop. 6: P_{j+1}-Q_{a,j} >= (p-qbar_a) I with p=lambda_min(P_{j+1}), qbar_a=||Q_j||+q_a | smallest eigenvalue of the difference 0.0e+00
+PASS (45) implies gamma_l^2 >= 1/alpha_l | min gamma^2 alpha = 1.052
+PASS (C1) implies p > 1/alpha_l and alpha_l > Jbar(L_f,L_h)
+PASS theta_l grows as alpha_l^(-1/2) when alpha_l->0: factor 10 per factor 1/100 | [10.4, 99.4, 989.3]
+PASS Fig. 1 iterates | [[15.98, -51.89], [10.54, 267.96]]
+PASS Sec. 3.2 derivative 0.0704
+PASS Remark 1: H_2(0), g_2(0), QP solution
+PASS Prop. 6 on x+=x+w, y=x+v, l=2 (exercise): (55) is p>2+sqrt2; for p=4, (56) yields q_a>0.75 and the exact threshold is 2.2
+PASS Remark 1 | gamma_2^2=5, 100/101 > sqrt(5/6)
+PASS Ex. 2 constants | max|x|=0.1803 alpha_o=8.000800e-04 alpha_3=7.9830e-04 mu*theta=0.00949 floor=5197.0
+PASS Ex. 2, p=q_a=2.5e6 | ce,le,e(i>=0),e(i>=1),rhs,ratio,U,dbar=[0.046554, 0.046569, 0.028284, 0.00035725, 0.0017068, 0.0029436, 4.7776, 0.028284, 0.0016374]
+PASS Ex. 2, p=q_a=1e4: lambda_e, error, U_k <= r, and dbar < (1-lambda_e) r | le=0.72094 e=0.002803 max U=0.02828 dbar=0.00164 (1-le)r=0.01395
+PASS Ex. 2, q_a=0 | e=0.015035
+PASS Table 1, all 72 entries, with and without line search
+PASS rho=1 changes two entries
+PASS GN-MHE with (28) in (27) does not recover from 150 m
+24 of 24 checks pass, 9 s

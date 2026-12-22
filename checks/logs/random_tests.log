@@ -1,0 +1,18 @@
+PASS Prop. 2(i): positivity and nonincreasing |ln(xi_i/x*)| | 3000 maps, of which 1221 yield iterates on both sides of x*
+PASS Prop. 2(i), proof: rho(0)=0, rho(t)<|t| on a grid of t != 0, and s_{i+1} in {rho(s_i), rho(-s_i)} | 3000 maps
+PASS Prop. 2(i): convergence | largest relative distance to x* at termination 1.0e-09
+PASS Prop. 2(i): for h(x)=(x/x*)^2 y the frozen update has period two | iterate 51 = 0.800000 = x*^2/xi_0
+PASS Paragraph after Prop. 2: for h(x)=(x/x*)^2 y on [0,oo), extended as an odd map, the sequence alternates between x*^2/|xi_0| and |xi_0| | 1000 initial estimates of both signs
+PASS Prop. 2(i): hypothesis for the tanh map of Example 1 with x*=10 on a grid
+PASS Prop. 2(i): hypothesis for the clipped map of Example 1 with x*=10 on a grid
+PASS Example after Definition 1: O_{k,1} >= (1-r)^2 on the tube of radius r<1
+PASS Example after Definition 1: the minimum of xi_0^2 over [1-r,1+r] is (1-r)^2 for r<1 and zero for r>=1 | 1000 radii, of which one equals 1, grid of 20001 points and the point nearest to zero
+PASS Counterexample for true states outside P: c_e = lambda_e < 1 and U_k <= r = 1, whereas all points of P have error at least 1 > c_e U_k | gamma_2^2 = 3.4142, c_e = 0.5843
+PASS Theorem 2 and Corollary 1: statements (i), (ii), (iii) in all windows | 2951 runs of 26 windows, 870 with an arbitrary sequence of arrival-cost matrices, 105835 QP solutions with an active constraint, largest error/bound ratio 0.569
+      r<inf, P=R 302
+      r<inf, P=R, inexact 203
+      r<inf, P=[lo,hi] 296
+      r<inf, P=[lo,hi], inexact 171
+      r=inf, P=[lo,hi] 1200
+      r=inf, P=[lo,hi], inexact 779
+11 of 11 checks pass, 40 s

@@ -1,0 +1,498 @@
+
+===== BEGIN iSCD-MHE EXAMPLE 5 OUTPUT (v10) =====
+script: iSCD_MHE_Ex5_Reactor_v10.m
+paper: iSCD_MHE_journal_v41.tex, Example 5
+run date: 2026-12-12 18:50:10
+platform: MATLAB 9.14.0.2337262 (R2023a) Update 5 on PCWIN64
+random numbers: rng(42) at the start of the script
+par.predict_prior = 1; the prediction step changes xbar_1 by 3.578e-04 atm and P_1 by 6.763e-03 (norm, relative to P_0)
+nMC = 100, K = 60, ell = 10, rho = 15, eps = 1e-06, Ts = 0.1 min, kr = 0.16, P_reg = 0, phi_r = 0.666667
+
+--- Table 2 ---
+RMSE: mean over the trials of the per-trial RMSE over k >= ell.
+min pA: minimum of the estimate of p_A over k >= ell and over the trials.
+Method                        pA (atm)  pB (atm)     min pA   mean i*  max i*  time (ms)    std pA    std pB
+EKF                             2.7389    2.6127    -3.9174       ---     ---     0.0010    1.1264    1.0627
+Unconstrained, phi = 1          2.0410    2.0004    -3.4077     10.81      15     0.3922    0.5879    0.5715
+Constrained, phi = 1            0.0659    0.0848     0.3950      7.55      15     1.9478    0.0208    0.0260
+Unconstrained, phi = 0.6667     2.1806    2.1362    -3.3197     12.33      15     0.4461    0.3145    0.3054
+Constrained, phi = 0.6667       0.0608    0.0812     0.3950     10.90      14     2.8030    0.0209    0.0260
+GN-MHE, unconstrained           2.0186    1.9795    -3.2825      5.35      12     0.2351    0.6650    0.6464
+GN-MHE, constrained             0.0442    0.0605     0.3977      3.14       6     0.8553    0.0171    0.0209
+Constrained, phi = 2/3, Jacobian in (22)    0.0425    0.0580     0.3884     10.67      14     2.7379    0.0169    0.0206
+GN-MHE, constrained, SCDC in (22)    0.0696    0.0913     0.3676      3.78       6     1.0177    0.0227    0.0283
+
+--- Table 3 (v61): predicted estimates and all windows ---
+RMSE of the predicted estimates (last block of the initial trajectory; EKF: predicted mean) over k >= ell
+EKF                           pred pA    2.9350  pred pB    2.7350
+Unconstrained, phi = 1        pred pA    2.1614  pred pB    2.0929
+Constrained, phi = 1          pred pA    0.0693  pred pB    0.0905
+Unconstrained, phi = 0.6667   pred pA    2.3122  pred pB    2.2368
+Constrained, phi = 0.6667     pred pA    0.0595  pred pB    0.0822
+GN-MHE, unconstrained         pred pA    2.1385  pred pB    2.0712
+GN-MHE, constrained           pred pA    0.0443  pred pB    0.0627
+Constrained, phi = 2/3, Jacobian in (22)  pred pA    0.0429  pred pB    0.0605
+GN-MHE, constrained, SCDC in (22)  pred pA    0.0676  pred pB    0.0916
+Unconstrained, phi = 1        all windows k = 1..K: mean i* 11.17, max 15, misses 2320 of 6000 (k < ell: 741)
+Constrained, phi = 1          all windows k = 1..K: mean i* 7.46, max 15, misses 1039 of 6000 (k < ell: 326)
+Unconstrained, phi = 0.6667   all windows k = 1..K: mean i* 12.52, max 15, misses 124 of 6000 (k < ell: 100)
+Constrained, phi = 0.6667     all windows k = 1..K: mean i* 11.16, max 15, misses 100 of 6000 (k < ell: 100)
+GN-MHE, unconstrained         all windows k = 1..K: mean i* 5.37, max 15, misses 25 of 6000 (k < ell: 25)
+GN-MHE, constrained           all windows k = 1..K: mean i* 3.26, max 12, misses 0 of 6000 (k < ell: 0)
+Constrained, phi = 2/3, Jacobian in (22)  all windows k = 1..K: mean i* 10.97, max 15, misses 100 of 6000 (k < ell: 100)
+GN-MHE, constrained, SCDC in (22)  all windows k = 1..K: mean i* 3.80, max 12, misses 0 of 6000 (k < ell: 0)
+
+--- Counts over the 100 trials ---
+EKF                         : trials with a negative estimate of p_A at some k >= ell = 85; trials with RMSE of p_A > 1 atm = 85
+Unconstrained, phi = 1      : trials with a negative estimate of p_A at some k >= ell = 92; trials with RMSE of p_A > 1 atm = 92
+Constrained, phi = 1        : trials with a negative estimate of p_A at some k >= ell = 0; trials with RMSE of p_A > 1 atm = 0
+Unconstrained, phi = 0.6667 : trials with a negative estimate of p_A at some k >= ell = 98; trials with RMSE of p_A > 1 atm = 98
+Constrained, phi = 0.6667   : trials with a negative estimate of p_A at some k >= ell = 0; trials with RMSE of p_A > 1 atm = 0
+GN-MHE, unconstrained       : trials with a negative estimate of p_A at some k >= ell = 90; trials with RMSE of p_A > 1 atm = 90
+GN-MHE, constrained         : trials with a negative estimate of p_A at some k >= ell = 0; trials with RMSE of p_A > 1 atm = 0
+Constrained, phi = 2/3, Jacobian in (22): trials with a negative estimate of p_A at some k >= ell = 0; trials with RMSE of p_A > 1 atm = 0
+GN-MHE, constrained, SCDC in (22): trials with a negative estimate of p_A at some k >= ell = 0; trials with RMSE of p_A > 1 atm = 0
+Unconstrained, phi = 1      : windows with i* = rho: 1723 of 5100; first window mean i* = 15.00; last step k with i* = rho in some trial: 48
+Unconstrained, phi = 1      : displacement at termination in the windows with i* = rho: median = 9.00e-04, max = 4.67e+00; windows with i* = rho and displacement >= eps: 1579
+Unconstrained, phi = 1      : mean over the trials of i* at k = ell,...,K: 15.0 15.0 15.0 15.0 15.0 15.0 14.9 14.8 14.8 14.7 14.7 14.6 14.4 14.3 14.1 13.8 13.6 13.2 12.8 12.4 12.2 11.8 11.1 10.7 10.5 9.9 9.9 9.4 9.2 8.8 8.8 8.7 8.4 8.1 8.0 7.8 7.8 7.7 7.5 7.6 7.7 7.5 7.5 7.4 7.5 7.3 7.2 7.1 6.9 7.0 7.1
+Constrained, phi = 1        : windows with i* = rho: 757 of 5100; first window mean i* = 15.00; last step k with i* = rho in some trial: 19
+Constrained, phi = 1        : displacement at termination in the windows with i* = rho: median = 9.65e-04, max = 4.63e+00; windows with i* = rho and displacement >= eps: 713
+Constrained, phi = 1        : mean over the trials of i* at k = ell,...,K: 15.0 15.0 15.0 15.0 15.0 15.0 14.9 14.3 12.8 11.8 10.7 9.7 9.1 8.6 8.2 7.8 7.5 7.2 6.9 6.7 6.5 6.3 6.2 6.1 6.0 5.8 5.7 5.6 5.4 5.4 5.3 5.3 5.2 5.1 5.0 5.0 5.0 4.9 4.9 4.8 4.8 4.8 4.7 4.7 4.6 4.5 4.4 4.4 4.3 4.3 4.3
+Unconstrained, phi = 0.6667 : windows with i* = rho: 59 of 5100; first window mean i* = 13.60; last step k with i* = rho in some trial: 60
+Unconstrained, phi = 0.6667 : displacement at termination in the windows with i* = rho: median = 6.92e-07, max = 1.17e-05; windows with i* = rho and displacement >= eps: 24
+Unconstrained, phi = 0.6667 : mean over the trials of i* at k = ell,...,K: 13.6 13.8 13.3 12.9 12.9 12.7 12.6 12.6 12.6 12.6 12.4 12.5 12.3 12.3 12.2 12.3 12.3 12.3 12.3 12.3 12.3 12.4 12.2 12.2 12.2 12.1 12.3 12.2 12.2 12.2 12.1 12.1 12.2 12.1 12.1 12.2 12.1 12.2 12.1 12.1 12.1 12.1 12.0 12.1 12.1 12.1 12.2 12.3 12.0 12.0 12.0
+Constrained, phi = 0.6667   : windows with i* = rho: 0 of 5100; first window mean i* = 12.89; last step k with i* = rho in some trial: 9
+Constrained, phi = 0.6667   : mean over the trials of i* at k = ell,...,K: 12.9 12.3 12.0 11.6 11.5 11.5 11.2 11.1 11.1 11.1 11.0 11.0 10.9 10.9 10.9 10.9 10.9 10.9 10.8 10.9 10.8 10.7 10.8 10.8 10.8 10.8 10.8 10.8 10.8 10.8 10.7 10.6 10.7 10.7 10.7 10.6 10.7 10.7 10.6 10.8 10.4 10.6 10.5 10.6 10.5 10.6 10.6 10.6 10.6 10.6 10.6
+GN-MHE, unconstrained       : windows with i* = rho: 0 of 5100; first window mean i* = 5.08; last step k with i* = rho in some trial: 4
+GN-MHE, unconstrained       : mean over the trials of i* at k = ell,...,K: 5.1 5.1 5.0 5.1 5.2 5.3 5.4 5.5 5.5 5.5 5.3 5.4 5.2 5.2 5.3 5.2 5.3 5.3 5.3 5.3 5.5 5.6 5.4 5.3 5.5 5.3 5.5 5.3 5.4 5.4 5.4 5.5 5.5 5.2 5.2 5.3 5.2 5.3 5.4 5.3 5.3 5.4 5.4 5.4 5.4 5.5 5.6 5.6 5.3 5.2 5.6
+GN-MHE, constrained         : windows with i* = rho: 0 of 5100; first window mean i* = 4.49; last step k with i* = rho in some trial: 0
+GN-MHE, constrained         : mean over the trials of i* at k = ell,...,K: 4.5 4.3 4.0 3.8 3.6 3.6 3.5 3.4 3.3 3.2 3.2 3.1 3.2 3.2 3.2 3.1 3.1 3.1 3.1 3.0 3.0 3.0 3.0 3.0 2.9 3.0 2.9 3.0 2.9 3.0 3.0 3.0 2.9 3.0 3.0 3.0 3.0 3.0 2.9 3.0 2.9 3.0 3.0 3.0 2.9 3.0 2.9 3.0 3.0 3.0 3.0
+Constrained, phi = 2/3, Jacobian in (22): windows with i* = rho: 0 of 5100; first window mean i* = 12.89; last step k with i* = rho in some trial: 9
+Constrained, phi = 2/3, Jacobian in (22): mean over the trials of i* at k = ell,...,K: 12.9 11.9 11.6 11.3 11.1 11.2 11.0 10.8 10.8 10.9 10.7 10.6 10.6 10.6 10.6 10.6 10.5 10.6 10.5 10.7 10.5 10.5 10.5 10.4 10.6 10.5 10.6 10.6 10.5 10.5 10.4 10.4 10.5 10.4 10.5 10.5 10.4 10.5 10.4 10.6 10.3 10.4 10.4 10.4 10.4 10.5 10.4 10.5 10.5 10.5 10.4
+GN-MHE, constrained, SCDC in (22): windows with i* = rho: 0 of 5100; first window mean i* = 4.49; last step k with i* = rho in some trial: 0
+GN-MHE, constrained, SCDC in (22): mean over the trials of i* at k = ell,...,K: 4.5 4.4 4.2 4.1 4.0 4.0 3.9 3.9 3.9 3.9 3.8 3.9 3.8 3.9 4.0 3.8 3.8 3.9 3.8 3.8 3.7 3.7 3.8 3.8 3.8 3.8 3.7 3.8 3.8 3.8 3.7 3.7 3.7 3.7 3.7 3.7 3.6 3.6 3.6 3.6 3.6 3.7 3.6 3.6 3.6 3.5 3.5 3.5 3.4 3.4 3.4
+Constrained, phi = 1        : windows whose final iterate has an active bound = 574 of 5100; QPs whose solution has an active bound = 1568 of 44772 (0 of them in the first window k = ell); quadprog exit flag <= 0 in 0 QPs
+Constrained, phi = 0.6667   : windows whose final iterate has an active bound = 574 of 5100; QPs whose solution has an active bound = 7141 of 66989 (0 of them in the first window k = ell); quadprog exit flag <= 0 in 0 QPs
+GN-MHE, constrained         : windows whose final iterate has an active bound = 481 of 5100; QPs whose solution has an active bound = 1288 of 19566 (0 of them in the first window k = ell); quadprog exit flag <= 0 in 0 QPs
+Constrained, phi = 2/3, Jacobian in (22): windows whose final iterate has an active bound = 574 of 5100; QPs whose solution has an active bound = 7141 of 65827 (0 of them in the first window k = ell); quadprog exit flag <= 0 in 0 QPs
+GN-MHE, constrained, SCDC in (22): windows whose final iterate has an active bound = 481 of 5100; QPs whose solution has an active bound = 1288 of 22797 (0 of them in the first window k = ell); quadprog exit flag <= 0 in 0 QPs
+trials in which the unconstrained (phi = 1) estimate of p_A stays nonnegative for k >= ell: 8; RMSE [pA pB] over these trials: unconstrained [0.0735 0.0876], constrained [0.0780 0.0913]
+trials in which the EKF estimate of p_A stays nonnegative for k >= ell: 15; RMSE [pA pB] over these trials: EKF [0.0961 0.1176], constrained [0.0752 0.0911]
+a bound is counted as active if the solution is within 1e-6 atm of it
+
+--- Constants quoted in the text ---
+prior total pressure = 4.60 atm, true initial total pressure = 4.00 atm
+true p_A at k = K (noise-free model) = 0.4316 atm
+
+--- Trial 1 (shown in the figure) ---
+EKF                         : min over k >= ell of pA estimate = -2.7384; estimate at k = ell: [-2.7384; 5.8734]; at k = K: [-1.4862; 4.0976]
+Unconstrained, phi = 1      : min over k >= ell of pA estimate = -2.6322; estimate at k = ell: [-2.6322; 5.7618]; at k = K: [-0.6499; 3.3292]
+Constrained, phi = 1        : min over k >= ell of pA estimate = 0.4558; estimate at k = ell: [1.5151; 1.7056]; at k = K: [0.4558; 2.2274]
+Unconstrained, phi = 0.6667 : min over k >= ell of pA estimate = -2.7124; estimate at k = ell: [-2.7124; 5.8421]; at k = K: [-0.6506; 3.3299]
+Constrained, phi = 0.6667   : min over k >= ell of pA estimate = 0.4559; estimate at k = ell: [1.4444; 1.7761]; at k = K: [0.4559; 2.2273]
+GN-MHE, unconstrained       : min over k >= ell of pA estimate = -2.6866; estimate at k = ell: [-2.6866; 5.8210]; at k = K: [-0.6716; 3.3524]
+GN-MHE, constrained         : min over k >= ell of pA estimate = 0.4295; estimate at k = ell: [1.4400; 1.7821]; at k = K: [0.4344; 2.2498]
+Constrained, phi = 2/3, Jacobian in (22): min over k >= ell of pA estimate = 0.4257; estimate at k = ell: [1.4444; 1.7761]; at k = K: [0.4321; 2.2526]
+GN-MHE, constrained, SCDC in (22): min over k >= ell of pA estimate = 0.4668; estimate at k = ell: [1.4400; 1.7821]; at k = K: [0.4668; 2.2154]
+true state at k = ell: [1.4638; 1.7935]; at k = K: [0.4094; 2.2808]
+displacements of the first window, Unconstrained, phi = 1      : 8.64e-01 8.65e-01 8.64e-01 8.53e-01 8.43e-01 8.31e-01 8.21e-01 8.10e-01 8.00e-01 7.89e-01 7.80e-01 7.69e-01 7.60e-01 7.49e-01 7.40e-01
+displacements of the first window, Constrained, phi = 1        : 8.55e-01 8.40e-01 8.20e-01 8.02e-01 7.83e-01 7.67e-01 7.49e-01 7.33e-01 7.15e-01 7.00e-01 6.84e-01 6.69e-01 6.53e-01 6.39e-01 6.24e-01
+displacements of the first window, Unconstrained, phi = 0.6667 : 1.52e+00 4.63e-01 1.52e-01 4.86e-02 1.63e-02 5.03e-03 1.77e-03 5.22e-04 1.90e-04 5.44e-05 2.04e-05 5.70e-06 2.18e-06 5.99e-07
+displacements of the first window, Constrained, phi = 0.6667   : 1.19e-02 4.02e-03 1.24e-03 3.98e-04 1.30e-04 3.93e-05 1.39e-05 3.89e-06 1.50e-06 3.92e-07
+displacements of the first window, GN-MHE, unconstrained       : 8.41e-01 1.60e-02 2.21e-04 4.87e-06 1.19e-07
+displacements of the first window, GN-MHE, constrained         : 9.04e-04 1.73e-05 3.51e-07
+displacements of the first window, Constrained, phi = 2/3, Jacobian in (22): 1.19e-02 4.02e-03 1.24e-03 3.98e-04 1.30e-04 3.93e-05 1.39e-05 3.89e-06 1.50e-06 3.92e-07
+displacements of the first window, GN-MHE, constrained, SCDC in (22): 9.04e-04 1.73e-05 3.51e-07
+initial trajectory of the first window (EKF), p_A: unprojected min = -2.8194
+
+--- Part 2: noise-free first window k = ell (deterministic) ---
+fixed point 1 (from the true trajectory): |M(x) - x| = 8.89e-14; p_A blocks in [1.4706, 2.6893] atm; max_j |x_j - xtrue_j| = 2.9066e-02 atm; sqrt(J) = 7.0945e-01
+   G = H^{-1}(Gamma^T W F' + S): |I - G - DM_num| = 1.57e-05 (DM_num: central differences of M, step 1e-6); |S| = 1.2752e-02; kappa_S*sqrt(J) = 2.5382
+   eigenvalues of G: max |imag| = 6.82e-02; real parts sorted: 0.9682 0.9682 0.9683 0.9683 0.9685 0.9685 0.9703 0.9703 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.9795
+   largest real part = 1.9795; the other real parts lie in [0.9682, 1.0000]; bound of statement iv) = 1.0103
+   phi = 1.0000: spectral radius of I - phi*G = 0.9795
+   phi = 0.6667: spectral radius of I - phi*G = 0.3561
+fixed point 2 (from the EKF initial trajectory): |M(x) - x| = 5.74e-14; p_A blocks in [-2.7192, -1.5631] atm; max_j |x_j - xtrue_j| = 5.9646e+00 atm; sqrt(J) = 1.9357e+00
+   G = H^{-1}(Gamma^T W F' + S): |I - G - DM_num| = 4.41e-05 (DM_num: central differences of M, step 1e-6); |S| = 2.2962e-01; kappa_S*sqrt(J) = 6.9254
+   eigenvalues of G: max |imag| = 5.73e-02; real parts sorted: 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0326 1.0326 1.0334 1.0334 1.0353 1.0353 1.0404 1.0404 1.9865
+   largest real part = 1.9865; the other real parts lie in [1.0000, 1.0404]; bound of statement iv) = 1.0068
+   phi = 1.0000: spectral radius of I - phi*G = 0.9865
+   phi = 0.6667: spectral radius of I - phi*G = 0.3333
+distance between the two fixed points = 17.9866
+unconstrained iteration from the EKF initial trajectory, phi = 1.0000: displacement < eps at iteration 1149; displacement after 15 iterations = 5.18e+00; mean ratio of successive displacements over the last 10 iterations = 0.9865; distance of the last QP solution to fixed point 1 = 1.80e+01, to fixed point 2 = 4.90e-07
+unconstrained iteration from the EKF initial trajectory, phi = 0.6667: displacement < eps at iteration 15; displacement after 15 iterations = 4.77e-07; mean ratio of successive displacements over the last 10 iterations = 0.3507; distance of the last QP solution to fixed point 1 = 1.80e+01, to fixed point 2 = 2.30e-07
+constrained iteration from the projected initial trajectory, phi = 1.0000: displacement < eps at iteration 755; displacement after 15 iterations = 4.48e+00; mean ratio of successive displacements over the last 10 iterations = 0.9795; distance of the last QP solution to fixed point 1 = 4.85e-07, to fixed point 2 = 1.80e+01; QPs with an active bound = 1, quadprog exit flag <= 0 in 0 QPs
+constrained iteration from the projected initial trajectory, phi = 0.6667: displacement < eps at iteration 18; displacement after 15 iterations = 1.58e-05; mean ratio of successive displacements over the last 10 iterations = 0.3495; distance of the last QP solution to fixed point 1 = 1.69e-07, to fixed point 2 = 1.80e+01; QPs with an active bound = 2, quadprog exit flag <= 0 in 0 QPs
+EKF initial trajectory, p_A blocks: min = -3.4366, max = -0.2698 atm
+Gauss-Newton from the true trajectory, phi = 1: displacement < eps at iteration 3; sqrt(J) = 0.708824; |gradient| = 2.56e-09; p_A blocks in [1.4733, 2.6984] atm; max_j |x_j - xtrue_j| = 1.7447e-02 atm; max block distance to fixed point 1 = 1.1619e-02, to fixed point 2 = 5.9472e+00 atm
+Gauss-Newton from the EKF initial trajectory, phi = 1: displacement < eps at iteration 6; sqrt(J) = 1.932148; |gradient| = 4.94e-08; p_A blocks in [-2.6816, -1.5500] atm; max_j |x_j - xtrue_j| = 5.9430e+00 atm; max block distance to fixed point 1 = 5.9141e+00, to fixed point 2 = 4.8573e-02 atm
+gradient norm |F'^T W F| at fixed point 1 = 5.9007e-02
+
+--- Machine-readable results (KEY name = value) ---
+KEY EX5.nMC = 100
+KEY EX5.K = 60
+KEY EX5.ell = 10
+KEY EX5.rho = 15
+KEY EX5.phi_r = 0.66666666666666663
+KEY EX5.windows_per_estimator = 5100
+KEY EX5.ekf.rmsep_pA = 2.934957260145489
+KEY EX5.ekf.rmsep_pB = 2.7350126320764998
+KEY EX5.unc.rmsep_pA = 2.1614180773356777
+KEY EX5.unc.rmsep_pB = 2.0928911358789541
+KEY EX5.con.rmsep_pA = 0.069317249759990998
+KEY EX5.con.rmsep_pB = 0.09047690367356051
+KEY EX5.uncr.rmsep_pA = 2.3122126976057
+KEY EX5.uncr.rmsep_pB = 2.236826020180382
+KEY EX5.conr.rmsep_pA = 0.059486048060829015
+KEY EX5.conr.rmsep_pB = 0.082168658342822831
+KEY EX5.gnu.rmsep_pA = 2.1384687911804692
+KEY EX5.gnu.rmsep_pB = 2.0712074760486217
+KEY EX5.gnc.rmsep_pA = 0.044284763255334918
+KEY EX5.gnc.rmsep_pB = 0.062721171691642902
+KEY EX5.conrj.rmsep_pA = 0.042889053626725356
+KEY EX5.conrj.rmsep_pB = 0.060524803907098974
+KEY EX5.gncs.rmsep_pA = 0.067551710168652954
+KEY EX5.gncs.rmsep_pB = 0.091644147967453626
+KEY EX5.unc.istar_all_mean = 11.171333333333333
+KEY EX5.unc.istar_all_max = 15
+KEY EX5.unc.misses_all = 2320
+KEY EX5.unc.misses_growing = 741
+KEY EX5.unc.max_delta_of_misses_all = 16.424444347556175
+KEY EX5.con.istar_all_mean = 7.4619999999999997
+KEY EX5.con.istar_all_max = 15
+KEY EX5.con.misses_all = 1039
+KEY EX5.con.misses_growing = 326
+KEY EX5.con.max_delta_of_misses_all = 6.3456719744463719
+KEY EX5.uncr.istar_all_mean = 12.516500000000001
+KEY EX5.uncr.istar_all_max = 15
+KEY EX5.uncr.misses_all = 124
+KEY EX5.uncr.misses_growing = 100
+KEY EX5.uncr.max_delta_of_misses_all = 14.970965332499274
+KEY EX5.conr.istar_all_mean = 11.164833333333334
+KEY EX5.conr.istar_all_max = 15
+KEY EX5.conr.misses_all = 100
+KEY EX5.conr.misses_growing = 100
+KEY EX5.conr.max_delta_of_misses_all = 0.0057613770789458722
+KEY EX5.gnu.istar_all_mean = 5.3719999999999999
+KEY EX5.gnu.istar_all_max = 15
+KEY EX5.gnu.misses_all = 25
+KEY EX5.gnu.misses_growing = 25
+KEY EX5.gnu.max_delta_of_misses_all = 10.135747188831136
+KEY EX5.gnc.istar_all_mean = 3.2610000000000001
+KEY EX5.gnc.istar_all_max = 12
+KEY EX5.gnc.misses_all = 0
+KEY EX5.gnc.misses_growing = 0
+KEY EX5.conrj.istar_all_mean = 10.971166666666667
+KEY EX5.conrj.istar_all_max = 15
+KEY EX5.conrj.misses_all = 100
+KEY EX5.conrj.misses_growing = 100
+KEY EX5.conrj.max_delta_of_misses_all = 0.0057613770789458722
+KEY EX5.gncs.istar_all_mean = 3.7995000000000001
+KEY EX5.gncs.istar_all_max = 12
+KEY EX5.gncs.misses_all = 0
+KEY EX5.gncs.misses_growing = 0
+KEY EX5.windows_all_per_estimator = 6000
+KEY EX5.ekf.rmse_pA = 2.738935014260456
+KEY EX5.ekf.rmse_pB = 2.6127220438433771
+KEY EX5.ekf.std_pA = 1.1264151568571101
+KEY EX5.ekf.std_pB = 1.0627356951440143
+KEY EX5.ekf.min_pA = -3.9173875257023996
+KEY EX5.ekf.time_ms = 0.00097892156862745112
+KEY EX5.ekf.trials_negative_pA = 85
+KEY EX5.ekf.trials_rmse_pA_gt_1 = 85
+KEY EX5.unc.rmse_pA = 2.0409610873545074
+KEY EX5.unc.rmse_pB = 2.0004176246704635
+KEY EX5.unc.std_pA = 0.58794474176187039
+KEY EX5.unc.std_pB = 0.57152938668677922
+KEY EX5.unc.min_pA = -3.4077405489868458
+KEY EX5.unc.time_ms = 0.39216154901960781
+KEY EX5.unc.trials_negative_pA = 92
+KEY EX5.unc.trials_rmse_pA_gt_1 = 92
+KEY EX5.con.rmse_pA = 0.065862457821159626
+KEY EX5.con.rmse_pB = 0.084816848986764642
+KEY EX5.con.std_pA = 0.020816598009482143
+KEY EX5.con.std_pB = 0.025971556565245583
+KEY EX5.con.min_pA = 0.39495368759980487
+KEY EX5.con.time_ms = 1.9478240196078431
+KEY EX5.con.trials_negative_pA = 0
+KEY EX5.con.trials_rmse_pA_gt_1 = 0
+KEY EX5.uncr.rmse_pA = 2.1805757374232444
+KEY EX5.uncr.rmse_pB = 2.1361663785884404
+KEY EX5.uncr.std_pA = 0.31445944826913635
+KEY EX5.uncr.std_pB = 0.30539427159716337
+KEY EX5.uncr.min_pA = -3.3197124342020077
+KEY EX5.uncr.time_ms = 0.44612831372549022
+KEY EX5.uncr.trials_negative_pA = 98
+KEY EX5.uncr.trials_rmse_pA_gt_1 = 98
+KEY EX5.conr.rmse_pA = 0.060802666072007731
+KEY EX5.conr.rmse_pB = 0.081178273825083552
+KEY EX5.conr.std_pA = 0.020875974328228596
+KEY EX5.conr.std_pB = 0.026026352320739781
+KEY EX5.conr.min_pA = 0.39495781196469215
+KEY EX5.conr.time_ms = 2.803041450980392
+KEY EX5.conr.trials_negative_pA = 0
+KEY EX5.conr.trials_rmse_pA_gt_1 = 0
+KEY EX5.gnu.rmse_pA = 2.0185529001748126
+KEY EX5.gnu.rmse_pB = 1.9794703798382001
+KEY EX5.gnu.std_pA = 0.66504454791301437
+KEY EX5.gnu.std_pB = 0.64644672642885193
+KEY EX5.gnu.min_pA = -3.2824736044326133
+KEY EX5.gnu.time_ms = 0.23507798039215683
+KEY EX5.gnu.trials_negative_pA = 90
+KEY EX5.gnu.trials_rmse_pA_gt_1 = 90
+KEY EX5.gnc.rmse_pA = 0.044168606023240083
+KEY EX5.gnc.rmse_pB = 0.060520987879309533
+KEY EX5.gnc.std_pA = 0.017055418047813738
+KEY EX5.gnc.std_pB = 0.020876256843059438
+KEY EX5.gnc.min_pA = 0.39766372394209998
+KEY EX5.gnc.time_ms = 0.85525666666666667
+KEY EX5.gnc.trials_negative_pA = 0
+KEY EX5.gnc.trials_rmse_pA_gt_1 = 0
+KEY EX5.conrj.rmse_pA = 0.042528377433757807
+KEY EX5.conrj.rmse_pB = 0.058038519990414802
+KEY EX5.conrj.std_pA = 0.016902498741808745
+KEY EX5.conrj.std_pB = 0.020646856564344219
+KEY EX5.conrj.min_pA = 0.38837358604164179
+KEY EX5.conrj.time_ms = 2.7378561764705878
+KEY EX5.conrj.trials_negative_pA = 0
+KEY EX5.conrj.trials_rmse_pA_gt_1 = 0
+KEY EX5.gncs.rmse_pA = 0.069588272691625347
+KEY EX5.gncs.rmse_pB = 0.091302553142512857
+KEY EX5.gncs.std_pA = 0.022678284344829987
+KEY EX5.gncs.std_pB = 0.028315822729062027
+KEY EX5.gncs.min_pA = 0.36764008857635028
+KEY EX5.gncs.time_ms = 1.0176957058823528
+KEY EX5.gncs.trials_negative_pA = 0
+KEY EX5.gncs.trials_rmse_pA_gt_1 = 0
+KEY EX5.unc.istar_mean = 10.809215686274509
+KEY EX5.unc.istar_max = 15
+KEY EX5.unc.windows_istar_eq_rho = 1723
+KEY EX5.unc.misses = 1579
+KEY EX5.unc.misses_first_window = 100
+KEY EX5.unc.max_delta_of_misses = 4.6693968120693565
+KEY EX5.unc.first_window_trials_istar_eq_rho = 100
+KEY EX5.con.istar_mean = 7.547843137254902
+KEY EX5.con.istar_max = 15
+KEY EX5.con.windows_istar_eq_rho = 757
+KEY EX5.con.misses = 713
+KEY EX5.con.misses_first_window = 100
+KEY EX5.con.max_delta_of_misses = 4.6255163541169866
+KEY EX5.con.first_window_trials_istar_eq_rho = 100
+KEY EX5.uncr.istar_mean = 12.334705882352941
+KEY EX5.uncr.istar_max = 15
+KEY EX5.uncr.windows_istar_eq_rho = 59
+KEY EX5.uncr.misses = 24
+KEY EX5.uncr.misses_first_window = 0
+KEY EX5.uncr.max_delta_of_misses = 1.1675292284804933e-05
+KEY EX5.uncr.first_window_trials_istar_eq_rho = 4
+KEY EX5.conr.istar_mean = 10.901960784313726
+KEY EX5.conr.istar_max = 14
+KEY EX5.conr.windows_istar_eq_rho = 0
+KEY EX5.conr.misses = 0
+KEY EX5.conr.misses_first_window = 0
+KEY EX5.conr.first_window_trials_istar_eq_rho = 0
+KEY EX5.gnu.istar_mean = 5.3470588235294114
+KEY EX5.gnu.istar_max = 12
+KEY EX5.gnu.windows_istar_eq_rho = 0
+KEY EX5.gnu.misses = 0
+KEY EX5.gnu.misses_first_window = 0
+KEY EX5.gnu.first_window_trials_istar_eq_rho = 0
+KEY EX5.gnc.istar_mean = 3.1423529411764708
+KEY EX5.gnc.istar_max = 6
+KEY EX5.gnc.windows_istar_eq_rho = 0
+KEY EX5.gnc.misses = 0
+KEY EX5.gnc.misses_first_window = 0
+KEY EX5.gnc.first_window_trials_istar_eq_rho = 0
+KEY EX5.conrj.istar_mean = 10.674117647058823
+KEY EX5.conrj.istar_max = 14
+KEY EX5.conrj.windows_istar_eq_rho = 0
+KEY EX5.conrj.misses = 0
+KEY EX5.conrj.misses_first_window = 0
+KEY EX5.conrj.first_window_trials_istar_eq_rho = 0
+KEY EX5.gncs.istar_mean = 3.7758823529411765
+KEY EX5.gncs.istar_max = 6
+KEY EX5.gncs.windows_istar_eq_rho = 0
+KEY EX5.gncs.misses = 0
+KEY EX5.gncs.misses_first_window = 0
+KEY EX5.gncs.first_window_trials_istar_eq_rho = 0
+KEY EX5.con.windows_final_iterate_active = 574
+KEY EX5.con.qps = 44772
+KEY EX5.con.qps_active = 1568
+KEY EX5.con.qps_active_first_window = 0
+KEY EX5.con.nfail = 0
+KEY EX5.conr.windows_final_iterate_active = 574
+KEY EX5.conr.qps = 66989
+KEY EX5.conr.qps_active = 7141
+KEY EX5.conr.qps_active_first_window = 0
+KEY EX5.conr.nfail = 0
+KEY EX5.gnc.windows_final_iterate_active = 481
+KEY EX5.gnc.qps = 19566
+KEY EX5.gnc.qps_active = 1288
+KEY EX5.gnc.qps_active_first_window = 0
+KEY EX5.gnc.nfail = 0
+KEY EX5.conrj.windows_final_iterate_active = 574
+KEY EX5.conrj.qps = 65827
+KEY EX5.conrj.qps_active = 7141
+KEY EX5.conrj.qps_active_first_window = 0
+KEY EX5.conrj.nfail = 0
+KEY EX5.gncs.windows_final_iterate_active = 481
+KEY EX5.gncs.qps = 22797
+KEY EX5.gncs.qps_active = 1288
+KEY EX5.gncs.qps_active_first_window = 0
+KEY EX5.gncs.nfail = 0
+KEY EX5.subset_unc_nonneg.trials = 8
+KEY EX5.subset_unc_nonneg.unc_rmse_pA = 0.073539011806959195
+KEY EX5.subset_unc_nonneg.unc_rmse_pB = 0.087569133765557333
+KEY EX5.subset_unc_nonneg.con_rmse_pA = 0.077950791318693119
+KEY EX5.subset_unc_nonneg.con_rmse_pB = 0.091329385335795099
+KEY EX5.prior_total_pressure = 4.5999999999999996
+KEY EX5.true_initial_total_pressure = 4
+KEY EX5.fp1.residual = 8.89263000499934e-14
+KEY EX5.fp1.max_block_error = 0.029065810143493284
+KEY EX5.fp1.sqrtJ = 0.70945435409076674
+KEY EX5.fp1.pA_min = 1.4705900595111485
+KEY EX5.fp1.pA_max = 2.689333095109395
+KEY EX5.fp1.sprad_phi1 = 0.97952932598128151
+KEY EX5.fp1.sprad_phi2 = 0.35605165998003419
+KEY EX5.fp2.residual = 5.7399281969860531e-14
+KEY EX5.fp2.max_block_error = 5.9645598375360471
+KEY EX5.fp2.sqrtJ = 1.9357103177465782
+KEY EX5.fp2.pA_min = -2.7192188311423013
+KEY EX5.fp2.pA_max = -1.5631256490915111
+KEY EX5.fp2.sprad_phi1 = 0.98649125021494122
+KEY EX5.fp2.sprad_phi2 = 0.33333333333340104
+KEY EX5.firstwindow.unc.phi1.iterations_to_eps = 1149
+KEY EX5.firstwindow.unc.phi1.dist_to_fp1 = 17.986638562963456
+KEY EX5.firstwindow.unc.phi1.dist_to_fp2 = 4.903515381468381e-07
+KEY EX5.firstwindow.unc.phi2.iterations_to_eps = 15
+KEY EX5.firstwindow.unc.phi2.dist_to_fp1 = 17.986638824018854
+KEY EX5.firstwindow.unc.phi2.dist_to_fp2 = 2.297260726036037e-07
+KEY EX5.firstwindow.con.phi1.iterations_to_eps = 755
+KEY EX5.firstwindow.con.phi1.dist_to_fp1 = 4.8473411287647577e-07
+KEY EX5.firstwindow.con.phi1.dist_to_fp2 = 17.98663856858963
+KEY EX5.firstwindow.con.phi1.qps_active = 1
+KEY EX5.firstwindow.con.phi2.iterations_to_eps = 18
+KEY EX5.firstwindow.con.phi2.dist_to_fp1 = 1.6939269521316287e-07
+KEY EX5.firstwindow.con.phi2.dist_to_fp2 = 17.986638886321671
+KEY EX5.firstwindow.con.phi2.qps_active = 2
+KEY EX5.gn.true.iterations_to_eps = 3
+KEY EX5.gn.true.sqrtJ = 0.7088241414921812
+KEY EX5.gn.true.grad = 2.5615491810066715e-09
+KEY EX5.gn.true.pA_min = 1.4733312443937887
+KEY EX5.gn.true.pA_max = 2.698411793418706
+KEY EX5.gn.true.max_block_error = 0.017446804269515229
+KEY EX5.gn.true.block_dist_fp1 = 0.011619062713911162
+KEY EX5.gn.true.block_dist_fp2 = 5.9471897434223342
+KEY EX5.gn.ekf.iterations_to_eps = 6
+KEY EX5.gn.ekf.sqrtJ = 1.932147660707302
+KEY EX5.gn.ekf.grad = 4.9421610387756469e-08
+KEY EX5.gn.ekf.pA_min = -2.6816213979646673
+KEY EX5.gn.ekf.pA_max = -1.5499811223729576
+KEY EX5.gn.ekf.max_block_error = 5.9430316081932864
+KEY EX5.gn.ekf.block_dist_fp1 = 5.9140967647254161
+KEY EX5.gn.ekf.block_dist_fp2 = 0.048572906288220467
+KEY EX5.fp1.gradient_norm = 0.059006998388089468
+(phi1 = 1, phi2 = phi_r)
+
+--- Per-trial results: trial, then RMSE pA, RMSE pB, min pA for ekf, unc, con, uncr, conr, gnu, gnc, conrj, gncs ---
+TRIAL   1 2.993120 2.852525 -2.738434 2.221856 2.167330 -2.632229 0.034065 0.056300 0.455840 2.233097 2.178346 -2.712407 0.033133 0.054853 0.455882 2.246116 2.191699 -2.686625 0.019686 0.031428 0.429526 0.018874 0.028554 0.425680 0.045664 0.069777 0.466827
+TRIAL   2 0.126252 0.174746 0.486513 0.072169 0.071837 0.406648 0.073520 0.073978 0.406712 0.072582 0.072577 0.406690 0.072582 0.072577 0.406690 0.049171 0.049425 0.433936 0.049171 0.049425 0.433936 0.045569 0.045989 0.437896 0.084676 0.086129 0.395020
+TRIAL   3 3.115889 3.011702 -3.145200 2.174268 2.168146 -2.808141 0.093620 0.138510 0.460383 2.189659 2.182875 -2.923805 0.089839 0.137172 0.459702 2.201519 2.195464 -2.885283 0.076593 0.125511 0.405136 0.072621 0.120471 0.401349 0.094707 0.137373 0.491887
+TRIAL   4 0.078352 0.073608 0.428328 0.109871 0.121587 0.457514 0.122936 0.128858 0.457445 2.470195 2.400002 -3.160414 0.104873 0.124101 0.457623 0.080128 0.094600 0.441441 0.080128 0.094600 0.441441 0.074793 0.087459 0.436698 0.110031 0.132222 0.464645
+TRIAL   5 3.029598 2.871247 -2.817552 2.239669 2.169928 -2.413679 0.063497 0.067538 0.424690 2.243661 2.173831 -2.350944 0.062182 0.066948 0.424597 2.263196 2.192761 -2.332249 0.065821 0.057418 0.430494 0.068829 0.058197 0.428962 0.067629 0.075448 0.421540
+TRIAL   6 2.968749 2.853238 -3.020113 2.222141 2.187141 -2.727281 0.068536 0.091747 0.446295 2.231645 2.196577 -2.752277 0.066713 0.090148 0.446136 2.247554 2.212599 -2.772046 0.034756 0.056498 0.464369 0.030157 0.052386 0.466363 0.080539 0.105304 0.423679
+TRIAL   7 0.051384 0.071457 0.439177 0.059703 0.083868 0.417841 0.054896 0.080558 0.417835 2.138348 2.095899 -2.406078 0.053883 0.079771 0.417835 0.039123 0.061751 0.415622 0.039123 0.061751 0.415622 0.038901 0.059088 0.412901 0.061271 0.087006 0.423574
+TRIAL   8 2.960927 2.857620 -2.896797 2.006080 1.997543 -2.155105 0.088165 0.128584 0.407513 2.017891 2.009003 -2.290607 0.081570 0.124789 0.407525 2.038014 2.029504 -2.240933 0.058410 0.095796 0.412304 0.056280 0.092111 0.413327 0.093969 0.138333 0.409866
+TRIAL   9 3.128331 2.990554 -3.184110 2.179328 2.141322 -3.030450 0.048423 0.065159 0.434958 2.187928 2.149597 -2.969169 0.047131 0.066413 0.434868 2.201884 2.164314 -2.942101 0.029734 0.046727 0.420382 0.029522 0.044847 0.419259 0.056306 0.074596 0.447697
+TRIAL  10 0.069531 0.077190 0.440646 0.062936 0.069296 0.448066 0.071280 0.078571 0.448075 2.304841 2.253528 -2.680082 0.061152 0.067424 0.448071 0.043626 0.046663 0.438770 0.043626 0.046663 0.438770 0.040538 0.043255 0.436366 0.065204 0.072693 0.448085
+TRIAL  11 2.986935 2.852146 -2.691070 2.099082 2.062249 -2.281103 0.094183 0.096763 0.437014 2.110935 2.073914 -2.198104 0.085250 0.088725 0.436978 2.129241 2.091466 -2.162994 0.091894 0.092412 0.419473 0.093449 0.093374 0.416039 0.083255 0.088040 0.439245
+TRIAL  12 3.214435 3.065260 -3.540094 2.179531 2.131531 -3.407741 0.066189 0.091480 0.407483 2.190865 2.142339 -3.265561 0.066067 0.091423 0.407455 2.205446 2.158478 -3.242976 0.040120 0.062235 0.444601 0.037771 0.059955 0.450166 0.081720 0.107446 0.387509
+TRIAL  13 3.045431 2.901360 -3.044775 2.161474 2.112808 -2.749478 0.046506 0.060415 0.438136 2.179036 2.129916 -2.940064 0.043766 0.059679 0.438025 2.193778 2.144821 -2.916116 0.033226 0.037741 0.417411 0.031852 0.035971 0.414908 0.049958 0.069933 0.452092
+TRIAL  14 3.389186 3.223535 -3.604434 2.229621 2.189043 -3.122292 0.065402 0.090112 0.443201 2.241436 2.200529 -3.117529 0.062419 0.087385 0.443180 2.252157 2.212325 -3.076895 0.051253 0.061407 0.449604 0.051722 0.059930 0.452310 0.074404 0.102177 0.432138
+TRIAL  15 3.479040 3.294916 -3.831694 2.244598 2.190676 -2.862814 0.061758 0.098587 0.433715 2.256804 2.202609 -2.914695 0.056499 0.095238 0.433881 2.272664 2.219209 -2.893089 0.033780 0.062033 0.408115 0.032678 0.057806 0.403167 0.075555 0.115800 0.465023
+TRIAL  16 3.095855 2.952847 -3.270347 2.197687 2.144643 -3.187381 0.076217 0.106621 0.419920 2.208001 2.154419 -3.129716 0.071966 0.103500 0.419865 2.218807 2.166829 -3.096233 0.045532 0.080868 0.437185 0.044339 0.080003 0.441602 0.079594 0.109743 0.417695
+TRIAL  17 3.303116 3.131159 -3.341180 2.226997 2.173473 -2.445483 0.044282 0.048625 0.430744 2.232337 2.178729 -2.449738 0.046106 0.051285 0.430731 2.250533 2.196592 -2.441363 0.048059 0.042872 0.433870 0.049106 0.042415 0.432926 0.045307 0.055804 0.429365
+TRIAL  18 3.263019 3.108756 -3.365001 2.228853 2.190309 -2.655899 0.042800 0.061325 0.450767 2.232408 2.193651 -2.644079 0.041328 0.060071 0.450784 2.249024 2.210044 -2.646627 0.024622 0.040819 0.415902 0.024965 0.039884 0.410708 0.054409 0.072875 0.471367
+TRIAL  19 3.654563 3.469693 -3.903581 2.198230 2.168011 -2.366766 0.078384 0.099685 0.436834 2.215593 2.185181 -2.474896 0.060562 0.086272 0.436994 2.233309 2.202938 -2.444698 0.053026 0.075551 0.448138 0.052760 0.075210 0.449205 0.065802 0.093761 0.423301
+TRIAL  20 3.167400 3.000208 -3.263320 2.231103 2.164719 -2.708625 0.041326 0.048821 0.427503 2.258117 2.190915 -3.164685 0.035853 0.051502 0.427624 2.270166 2.203626 -3.139122 0.022997 0.038117 0.441023 0.023143 0.038304 0.442318 0.043469 0.056494 0.419084
+TRIAL  21 3.079143 2.927807 -2.997160 2.235060 2.177780 -2.596676 0.040256 0.050479 0.439447 2.243614 2.186149 -2.601732 0.028840 0.041165 0.439392 2.258102 2.200797 -2.589280 0.023460 0.026415 0.424083 0.023140 0.024136 0.422364 0.032824 0.048399 0.447605
+TRIAL  22 3.133332 2.990088 -3.079598 2.213849 2.168271 -2.640013 0.045961 0.047752 0.443748 2.227093 2.181085 -2.781247 0.039811 0.044387 0.443629 2.238874 2.193643 -2.750164 0.023030 0.034573 0.414168 0.023065 0.033872 0.411380 0.053658 0.054965 0.460831
+TRIAL  23 3.242267 3.079418 -3.164790 2.301255 2.241863 -2.503557 0.074090 0.109520 0.450563 2.306323 2.246985 -2.504609 0.067163 0.103527 0.450527 2.323672 2.264369 -2.511070 0.055867 0.081318 0.436718 0.056687 0.080241 0.431378 0.071610 0.111853 0.460143
+TRIAL  24 3.185751 2.996126 -3.064496 2.125770 2.048807 -2.424211 0.053290 0.081875 0.411043 2.136683 2.059604 -2.505977 0.047243 0.078978 0.411165 2.154633 2.077274 -2.461030 0.028237 0.053025 0.443935 0.027435 0.049213 0.448217 0.058577 0.088606 0.383065
+TRIAL  25 3.245090 3.114116 -3.100425 2.194386 2.178067 -2.309264 0.057652 0.086583 0.438355 2.206700 2.190253 -2.432558 0.057271 0.086187 0.438355 2.222174 2.205749 -2.381560 0.047970 0.076088 0.431535 0.048150 0.076855 0.429587 0.060570 0.090105 0.437286
+TRIAL  26 3.228681 3.061737 -3.625371 2.116288 2.058893 -3.054885 0.100117 0.133533 0.422649 2.131884 2.074026 -3.143543 0.097752 0.130699 0.422674 2.147325 2.090489 -3.125562 0.051535 0.077951 0.407565 0.044683 0.070942 0.408020 0.111025 0.147852 0.434303
+TRIAL  27 3.215076 3.088342 -3.003725 2.192687 2.178827 -2.443765 0.060789 0.075978 0.455587 2.205075 2.190831 -2.545787 0.059432 0.074533 0.455673 2.218117 2.204074 -2.468456 0.041180 0.065997 0.410777 0.039294 0.064623 0.404013 0.067589 0.080586 0.476222
+TRIAL  28 3.155362 3.032329 -2.884857 2.238709 2.219324 -2.263704 0.092458 0.126692 0.436143 2.240564 2.221207 -2.264246 0.090249 0.124457 0.436086 2.261409 2.241125 -2.253333 0.087127 0.123379 0.398546 0.089769 0.128295 0.388374 0.092183 0.126036 0.467556
+TRIAL  29 3.147703 2.999980 -3.405581 2.128766 2.079590 -3.204160 0.095781 0.134759 0.410666 2.146904 2.097029 -3.256910 0.090686 0.130382 0.410595 2.156373 2.108610 -3.208518 0.044514 0.080716 0.426029 0.039418 0.075863 0.431338 0.109422 0.151259 0.403721
+TRIAL  30 3.298946 3.150281 -3.444746 2.182335 2.152756 -2.934051 0.057886 0.079255 0.436059 2.208681 2.178186 -3.096970 0.057612 0.080215 0.435893 2.219506 2.189753 -3.042925 0.041034 0.060864 0.399792 0.037300 0.055754 0.395999 0.062776 0.086106 0.460786
+TRIAL  31 3.067239 2.926477 -3.016858 2.194032 2.151716 -2.608379 0.039881 0.054750 0.432017 2.204199 2.161726 -2.687123 0.029820 0.049302 0.431971 2.222154 2.179229 -2.697699 0.023126 0.039643 0.436812 0.022715 0.037687 0.436666 0.037588 0.057163 0.430259
+TRIAL  32 3.368844 3.187254 -3.697808 2.095219 2.045712 -2.867552 0.074756 0.095333 0.412273 2.109642 2.059760 -2.934589 0.067697 0.088463 0.412230 2.126493 2.076976 -2.873295 0.044437 0.063853 0.428204 0.039812 0.060089 0.430965 0.077103 0.099774 0.411501
+TRIAL  33 3.133825 2.993243 -2.859324 2.235829 2.196621 -2.638045 0.053248 0.074657 0.469123 2.235138 2.195840 -2.379350 0.055744 0.076578 0.469248 0.032624 0.050842 0.428391 0.032624 0.050842 0.428391 0.031969 0.049243 0.422912 0.069595 0.092170 0.479631
+TRIAL  34 3.081402 2.949148 -2.940463 2.245933 2.203476 -2.842154 0.031023 0.047648 0.446363 2.256882 2.214104 -2.865816 0.030907 0.049691 0.446236 2.270277 2.228130 -2.846902 0.015969 0.044133 0.416020 0.017008 0.044533 0.412686 0.046595 0.060146 0.459579
+TRIAL  35 3.153420 3.023156 -2.911129 2.246102 2.216016 -2.556158 0.040137 0.049790 0.447334 2.255022 2.224846 -2.601680 0.029798 0.045006 0.447372 2.267830 2.238003 -2.553678 0.021516 0.032397 0.435949 0.022593 0.033531 0.434867 0.038916 0.055084 0.445053
+TRIAL  36 2.962789 2.835689 -2.797656 2.216012 2.169094 -2.847410 0.043869 0.052843 0.437087 2.227885 2.180731 -2.739852 0.035019 0.043907 0.437076 2.241645 2.194909 -2.722147 0.036753 0.042118 0.430789 0.036236 0.041007 0.429524 0.036639 0.045980 0.443988
+TRIAL  37 3.069554 2.950288 -2.911933 2.298223 2.261205 -2.823958 0.068857 0.081299 0.446719 2.305454 2.268309 -2.811865 0.060149 0.072449 0.446709 2.316874 2.280691 -2.788500 0.055192 0.058702 0.447591 0.053321 0.055490 0.449132 0.066325 0.082299 0.440486
+TRIAL  38 3.411184 3.252155 -3.440560 2.325776 2.289714 -3.192401 0.055713 0.070789 0.467311 2.328891 2.292841 -2.965134 0.047353 0.061131 0.467463 2.340553 2.304847 -2.935352 0.028512 0.047323 0.429177 0.027705 0.046678 0.423964 0.058807 0.071510 0.480362
+TRIAL  39 0.067869 0.064666 0.441987 0.056799 0.069610 0.448930 0.056259 0.068976 0.448913 2.146350 2.128708 -2.427342 0.056524 0.069306 0.448922 0.034782 0.049786 0.428883 0.034782 0.049786 0.428883 0.032920 0.048480 0.426805 0.064813 0.076327 0.451434
+TRIAL  40 0.080077 0.107561 0.443748 0.057873 0.085174 0.427208 0.064389 0.091111 0.427221 0.052622 0.080289 0.427222 0.052622 0.080289 0.427222 2.347906 2.290101 -3.089313 0.040979 0.066128 0.427455 0.039458 0.063875 0.427270 0.058526 0.084757 0.435307
+TRIAL  41 0.114846 0.124044 0.442933 2.344055 2.282871 -2.728044 0.089653 0.102117 0.456146 2.354943 2.293562 -2.787940 0.088108 0.101494 0.456194 2.365420 2.304759 -2.774649 0.064569 0.070857 0.440873 0.060503 0.065457 0.438615 0.098387 0.114398 0.456329
+TRIAL  42 0.024425 0.029953 0.431231 2.232893 2.174454 -2.671588 0.043706 0.056731 0.430997 2.241552 2.182920 -2.712407 0.033879 0.049257 0.430987 0.027105 0.033364 0.429252 0.027105 0.033364 0.429252 0.026070 0.030871 0.429763 0.040396 0.059361 0.432435
+TRIAL  43 3.100978 2.954958 -2.953682 2.287095 2.234692 -2.459051 0.080717 0.093916 0.455851 2.292389 2.239952 -2.460380 0.081173 0.094933 0.455883 2.307472 2.254910 -2.466034 0.056807 0.067913 0.431254 0.051885 0.062954 0.426356 0.090074 0.105328 0.463541
+TRIAL  44 3.171361 3.031918 -2.970412 2.303276 2.260394 -2.747815 0.034344 0.043092 0.433581 2.301750 2.258642 -2.594938 0.028045 0.044884 0.433593 2.319234 2.276044 -2.590249 0.026206 0.040652 0.428424 0.027896 0.042081 0.426316 0.033573 0.051413 0.435308
+TRIAL  45 3.289385 3.132044 -3.307984 2.327558 2.275212 -3.075322 0.098734 0.114487 0.488712 2.344982 2.292170 -3.047683 0.091139 0.108331 0.488455 2.350737 2.299261 -3.021351 0.047226 0.061447 0.422898 0.044121 0.057106 0.414659 0.113411 0.131457 0.515362
+TRIAL  46 3.220930 3.065327 -3.466812 2.108650 2.066637 -3.201822 0.085751 0.112958 0.417257 2.121715 2.079179 -3.109001 0.077151 0.104163 0.417345 2.133411 2.092061 -3.053027 0.058768 0.086744 0.414656 0.055615 0.083969 0.417202 0.081790 0.110101 0.425476
+TRIAL  47 3.183478 3.020062 -3.303779 2.181255 2.127672 -2.595432 0.061527 0.065401 0.420057 2.202616 2.148926 -2.904727 0.053085 0.057341 0.420211 2.221414 2.167290 -2.899885 0.034142 0.041796 0.437088 0.032917 0.039885 0.438515 0.061890 0.065299 0.413963
+TRIAL  48 3.304833 3.139834 -3.383532 2.327314 2.268685 -3.348812 0.082700 0.088497 0.450538 2.340129 2.281033 -3.319712 0.071947 0.077467 0.450710 2.346945 2.289460 -3.282474 0.066531 0.074433 0.433266 0.067386 0.075867 0.431810 0.079494 0.084872 0.464849
+TRIAL  49 3.498721 3.305200 -3.633474 2.204964 2.151597 -2.759349 0.055572 0.081598 0.439929 2.218734 2.165145 -2.794170 0.051400 0.077733 0.439935 2.231973 2.178784 -2.737646 0.035974 0.048545 0.442012 0.036015 0.043352 0.441585 0.060010 0.089976 0.430860
+TRIAL  50 3.068012 2.943472 -2.912571 2.089573 2.059806 -2.667213 0.074028 0.111218 0.407079 2.101816 2.071740 -2.690875 0.073855 0.111117 0.407186 2.116946 2.088235 -2.632298 0.048163 0.070638 0.453995 0.045183 0.064735 0.459689 0.088079 0.129863 0.376010
+TRIAL  51 3.310141 3.162695 -3.174606 2.292502 2.258146 -2.527786 0.055200 0.063572 0.444703 2.306445 2.271905 -2.690441 0.047997 0.055737 0.444707 2.319507 2.285363 -2.650471 0.023895 0.033227 0.438279 0.020917 0.031675 0.436610 0.056824 0.065385 0.440032
+TRIAL  52 3.090872 2.942372 -3.054418 2.245603 2.187869 -3.350290 0.063530 0.082393 0.423628 2.244899 2.187013 -3.008836 0.059474 0.078318 0.423653 2.257299 2.200643 -2.983891 0.053418 0.067369 0.430619 0.053329 0.066387 0.430497 0.065902 0.087263 0.427155
+TRIAL  53 3.548410 3.355457 -3.749283 2.201801 2.156075 -2.512599 0.102797 0.111888 0.462071 2.218519 2.172467 -2.744242 0.101913 0.111110 0.462002 2.231695 2.185840 -2.695516 0.056390 0.063467 0.433811 0.050612 0.056608 0.431427 0.120294 0.131381 0.458848
+TRIAL  54 3.406336 3.200991 -3.771176 2.166773 2.093510 -3.315696 0.068967 0.075463 0.408122 2.180044 2.106347 -3.219165 0.055554 0.059992 0.407941 2.195161 2.122003 -3.165757 0.035117 0.059352 0.432353 0.033878 0.062216 0.435867 0.067641 0.068634 0.403031
+TRIAL  55 3.309374 3.122186 -3.564190 2.157670 2.094544 -3.029474 0.079348 0.124960 0.431051 2.172136 2.108748 -2.995361 0.076565 0.124230 0.431265 2.187708 2.124275 -2.962806 0.038168 0.075140 0.446260 0.033965 0.068095 0.447112 0.094031 0.140178 0.413871
+TRIAL  56 0.321853 0.433361 0.499935 2.300343 2.248867 -2.963666 0.055719 0.083300 0.430879 2.316227 2.264428 -3.047043 0.055586 0.083079 0.430872 0.033591 0.054512 0.420303 0.033591 0.054512 0.420303 0.031198 0.050564 0.416213 0.064074 0.094756 0.438872
+TRIAL  57 3.283341 3.099564 -3.422801 2.209646 2.137580 -2.983695 0.069922 0.083725 0.423018 2.227750 2.155216 -3.165147 0.068236 0.083163 0.423008 2.236071 2.165262 -3.113844 0.049814 0.072868 0.430591 0.048662 0.073627 0.433141 0.074674 0.092271 0.426110
+TRIAL  58 3.052888 2.924344 -2.911330 2.261646 2.221127 -2.531225 0.056919 0.082134 0.445228 2.265986 2.225438 -2.541544 0.058014 0.084736 0.445220 2.282631 2.241766 -2.534351 0.061449 0.077125 0.439245 0.064018 0.078040 0.436491 0.065604 0.092523 0.444593
+TRIAL  59 3.632824 3.447239 -3.837867 2.285067 2.247652 -2.956746 0.042078 0.060838 0.454533 2.291083 2.253386 -2.795467 0.024400 0.047071 0.454730 2.302728 2.265727 -2.729430 0.033037 0.047097 0.428692 0.034038 0.046501 0.425942 0.027609 0.051689 0.469072
+TRIAL  60 3.165674 3.043411 -3.021898 2.249793 2.230511 -2.379468 0.047777 0.078240 0.442051 2.257825 2.238469 -2.466227 0.047789 0.081157 0.441939 2.273593 2.254154 -2.459671 0.037295 0.076113 0.452053 0.036616 0.076462 0.452125 0.051711 0.086054 0.427758
+TRIAL  61 3.047271 2.904563 -3.132204 2.103513 2.057150 -2.990673 0.068475 0.077869 0.405518 2.116784 2.070004 -2.989358 0.068570 0.078590 0.405673 2.133634 2.087561 -2.946541 0.038191 0.042400 0.437151 0.033295 0.037736 0.442109 0.083824 0.096470 0.389866
+TRIAL  62 3.307284 3.143365 -3.412517 2.274977 2.224317 -2.859924 0.093952 0.104150 0.435508 2.276398 2.225444 -2.879428 0.091712 0.101398 0.435502 2.288829 2.238667 -2.856550 0.086995 0.092118 0.433280 0.086398 0.090921 0.433128 0.096551 0.108353 0.436600
+TRIAL  63 3.149778 3.007351 -3.143096 2.266679 2.218335 -2.719791 0.047641 0.066563 0.432142 2.275293 2.226723 -2.753027 0.043974 0.063510 0.432145 2.289357 2.241567 -2.717300 0.034214 0.046865 0.438566 0.032720 0.043981 0.439146 0.047391 0.068476 0.433616
+TRIAL  64 3.116487 2.959333 -2.981432 2.074855 2.016470 -2.362788 0.103234 0.155845 0.419557 2.091951 2.033393 -2.560908 0.102547 0.155132 0.419557 2.109424 2.052261 -2.475161 0.057964 0.088415 0.409676 0.052093 0.077875 0.404537 0.117640 0.176334 0.420500
+TRIAL  65 0.113128 0.175753 0.471620 0.122205 0.149320 0.407598 0.122490 0.150061 0.407581 2.116689 2.061840 -2.968544 0.122197 0.149505 0.407592 0.064262 0.087931 0.416973 0.064262 0.087931 0.416973 0.056207 0.080419 0.421319 0.140959 0.171436 0.418746
+TRIAL  66 3.216571 3.049630 -3.196069 2.154021 2.106271 -2.259821 0.107084 0.127295 0.444852 2.167183 2.119418 -2.407404 0.081121 0.108953 0.445010 2.185957 2.137192 -2.398559 0.082993 0.103084 0.430063 0.084971 0.102852 0.426172 0.084229 0.113778 0.447420
+TRIAL  67 0.120970 0.145283 0.463098 0.046756 0.049861 0.426930 0.057837 0.058524 0.426906 2.276479 2.233832 -3.145140 0.042999 0.049145 0.426967 2.286891 2.245206 -3.111338 0.037483 0.036431 0.432302 0.037065 0.034901 0.433595 0.047346 0.055226 0.420634
+TRIAL  68 3.147965 2.991229 -3.269598 2.233505 2.168514 -2.807442 0.100014 0.125069 0.442128 2.237025 2.171891 -2.734753 0.092524 0.120270 0.441920 2.251416 2.187315 -2.727681 0.054672 0.076839 0.412439 0.049981 0.071377 0.409419 0.106017 0.137986 0.459767
+TRIAL  69 3.074957 2.927407 -3.086970 2.210537 2.153301 -2.744424 0.063140 0.082833 0.427097 2.219468 2.161997 -2.740467 0.059456 0.080625 0.427170 2.235345 2.178335 -2.728593 0.029303 0.048319 0.423753 0.025504 0.043971 0.424095 0.067655 0.090971 0.442374
+TRIAL  70 3.022623 2.895898 -2.862123 2.221473 2.181652 -2.456938 0.029343 0.035889 0.424968 2.238137 2.197895 -2.768708 0.028446 0.034770 0.424969 2.253719 2.213686 -2.754459 0.021093 0.024444 0.426249 0.019037 0.022370 0.425393 0.032171 0.039552 0.427102
+TRIAL  71 2.938731 2.827054 -2.844414 2.068243 2.048330 -2.586117 0.074067 0.094684 0.412259 2.076591 2.056341 -2.553012 0.070047 0.092498 0.412305 2.096151 2.075624 -2.527466 0.056983 0.078122 0.417348 0.054686 0.074900 0.417065 0.078835 0.101648 0.409414
+TRIAL  72 0.088930 0.101004 0.448860 2.276750 2.231165 -2.329626 0.090783 0.115266 0.480752 2.293689 2.247867 -2.611685 0.084441 0.110585 0.480685 2.302020 2.257430 -2.556184 0.039372 0.062628 0.447840 0.034024 0.057301 0.443453 0.104223 0.133193 0.476311
+TRIAL  73 3.185458 3.045662 -3.195866 2.117677 2.089915 -2.660936 0.037229 0.065866 0.413133 2.128507 2.100462 -2.691895 0.030316 0.061564 0.413141 2.146634 2.118820 -2.630469 0.017742 0.038534 0.416829 0.016084 0.034432 0.416934 0.038674 0.072157 0.416747
+TRIAL  74 3.339724 3.155259 -3.292901 2.304533 2.236388 -3.187740 0.068884 0.090741 0.451891 2.308502 2.240085 -2.934917 0.053838 0.078881 0.451842 2.318817 2.251219 -2.873254 0.046181 0.063971 0.451298 0.045262 0.061997 0.451675 0.057969 0.085732 0.444905
+TRIAL  75 0.072208 0.074591 0.446218 2.197596 2.163459 -2.340256 0.068195 0.110389 0.431701 2.206728 2.172530 -2.402994 0.065966 0.108794 0.431701 0.048203 0.081814 0.434434 0.048203 0.081814 0.434434 0.045663 0.078365 0.432091 0.073539 0.119905 0.433921
+TRIAL  76 3.053497 2.927582 -2.950108 2.304566 2.262983 -2.824469 0.075794 0.104667 0.437551 2.305508 2.264055 -2.828622 0.070877 0.098935 0.437558 2.322691 2.281380 -2.803257 0.061105 0.086086 0.443835 0.055860 0.081217 0.443509 0.073674 0.106382 0.433361
+TRIAL  77 3.092455 2.937571 -3.102789 2.187279 2.128176 -2.685626 0.069030 0.084070 0.415704 2.195109 2.135826 -2.682599 0.068944 0.084073 0.415731 2.214026 2.155112 -2.645442 0.045147 0.060382 0.442294 0.042419 0.057129 0.444092 0.082514 0.097715 0.397702
+TRIAL  78 2.906552 2.750744 -2.933023 2.132917 2.053211 -2.678656 0.076685 0.096419 0.398651 2.132504 2.052593 -2.545451 0.060422 0.080526 0.397863 2.153333 2.073490 -2.539960 0.043957 0.052721 0.445144 0.042591 0.048089 0.451525 0.073966 0.098271 0.367640
+TRIAL  79 3.431267 3.272793 -3.446711 2.268516 2.239348 -2.674076 0.039551 0.064064 0.449553 2.277397 2.248025 -2.663076 0.037364 0.061490 0.449572 2.292128 2.262777 -2.624338 0.044163 0.063635 0.429835 0.046634 0.065530 0.426837 0.039211 0.065722 0.455928
+TRIAL  80 3.174058 3.014336 -3.225516 2.070257 2.026488 -2.254757 0.076952 0.073949 0.405689 2.084023 2.040093 -2.412668 0.075875 0.072876 0.405775 2.102536 2.058442 -2.346640 0.062093 0.054123 0.447089 0.060359 0.052091 0.453852 0.081721 0.081648 0.377610
+TRIAL  81 3.577601 3.364015 -3.917388 2.223889 2.154029 -2.921846 0.071403 0.082807 0.411669 2.229327 2.159358 -2.816551 0.071028 0.082484 0.411670 2.245398 2.176180 -2.785850 0.028600 0.049238 0.415210 0.024591 0.046102 0.415850 0.088903 0.102378 0.426774
+TRIAL  82 3.371043 3.189540 -3.268562 2.310076 2.247773 -2.966258 0.041380 0.063030 0.447894 2.318015 2.255536 -2.895872 0.041647 0.063429 0.447851 2.329541 2.267728 -2.847377 0.031396 0.041075 0.428117 0.030965 0.038448 0.425299 0.051235 0.075719 0.457952
+TRIAL  83 3.216897 3.064417 -3.140524 2.224033 2.177671 -2.452876 0.050858 0.066672 0.458828 2.242990 2.196265 -2.770976 0.045968 0.065364 0.458476 2.253830 2.207944 -2.696838 0.027789 0.044071 0.423441 0.027403 0.042340 0.418301 0.059794 0.078433 0.481460
+TRIAL  84 3.187808 3.041684 -3.035031 2.256216 2.215109 -2.439512 0.054044 0.074729 0.446921 2.260358 2.219173 -2.444001 0.048751 0.070183 0.446915 2.277264 2.235932 -2.430741 0.042729 0.059575 0.441382 0.044061 0.060221 0.439953 0.054796 0.077971 0.444868
+TRIAL  85 3.116134 2.990016 -3.164769 2.140482 2.117904 -2.872337 0.036401 0.050435 0.425610 2.150077 2.127216 -2.812561 0.030940 0.048882 0.425572 2.165669 2.143083 -2.784700 0.023399 0.031324 0.421865 0.023605 0.029315 0.421908 0.037771 0.056053 0.434045
+TRIAL  86 3.308670 3.130528 -3.301573 2.239380 2.177531 -2.714095 0.066789 0.089420 0.437546 2.260894 2.198598 -3.061921 0.068391 0.091468 0.437479 2.273416 2.211825 -3.007877 0.044962 0.063672 0.418782 0.043386 0.061802 0.415565 0.080030 0.104962 0.447726
+TRIAL  87 0.068406 0.056907 0.401528 2.353052 2.314045 -2.643162 0.079854 0.071554 0.475809 2.358174 2.318970 -2.585912 0.078326 0.069813 0.475882 2.369258 2.330616 -2.567180 0.047600 0.037270 0.417130 0.042871 0.032807 0.407389 0.092361 0.086598 0.509248
+TRIAL  88 3.011167 2.896315 -2.895539 2.237561 2.198273 -2.767428 0.057304 0.080354 0.426070 2.242851 2.203354 -2.703650 0.029162 0.068410 0.425758 2.258900 2.220322 -2.706022 0.026824 0.050808 0.448541 0.026422 0.046329 0.451708 0.036297 0.077753 0.411444
+TRIAL  89 3.363213 3.177621 -3.365648 2.263956 2.200859 -2.644916 0.066761 0.082265 0.428839 2.277688 2.214380 -2.817600 0.057443 0.074783 0.428886 2.292643 2.229547 -2.799939 0.045812 0.061310 0.436492 0.042407 0.057181 0.435828 0.059489 0.077330 0.426362
+TRIAL  90 3.121138 2.994506 -2.936780 2.212255 2.186308 -2.487126 0.060311 0.060707 0.461058 2.222190 2.196005 -2.556379 0.054117 0.052908 0.460905 2.236140 2.210012 -2.511237 0.041559 0.041450 0.413194 0.040215 0.040664 0.406435 0.064459 0.061507 0.485849
+TRIAL  91 3.165778 3.036390 -2.927022 2.275993 2.247911 -2.526377 0.055882 0.079689 0.441717 2.281797 2.253671 -2.507232 0.053163 0.076607 0.441684 2.298283 2.269846 -2.483956 0.039801 0.066527 0.424767 0.039125 0.066827 0.420087 0.058132 0.082305 0.448710
+TRIAL  92 3.307881 3.139383 -3.508825 2.201035 2.152368 -2.805008 0.041829 0.046912 0.440235 2.214785 2.165774 -2.928049 0.039945 0.046150 0.440212 2.227786 2.179382 -2.874951 0.026035 0.028685 0.438018 0.024574 0.027378 0.439136 0.046918 0.054718 0.444138
+TRIAL  93 3.499301 3.322192 -3.763716 2.116077 2.086168 -2.444104 0.065204 0.083764 0.408929 2.124367 2.094326 -2.481249 0.063501 0.082129 0.408879 2.145314 2.114831 -2.451890 0.050168 0.062743 0.397664 0.049373 0.060788 0.395147 0.070721 0.090938 0.420077
+TRIAL  94 0.042964 0.053488 0.439805 2.119619 2.095541 -2.633125 0.076601 0.096712 0.431705 2.128974 2.104750 -2.561859 0.069776 0.090569 0.431699 2.144032 2.119631 -2.521594 0.064041 0.080630 0.422126 0.062908 0.078154 0.419864 0.073166 0.095162 0.429874
+TRIAL  95 3.462717 3.271352 -3.676158 2.119773 2.068345 -2.378161 0.061154 0.096058 0.411666 2.139959 2.088450 -2.585642 0.059445 0.095065 0.411953 2.156770 2.105525 -2.504084 0.037920 0.067117 0.444764 0.032798 0.059942 0.447098 0.069010 0.105799 0.393272
+TRIAL  96 2.911510 2.800131 -2.774641 2.026048 2.010888 -2.388059 0.061258 0.076373 0.394954 2.028247 2.012948 -2.261079 0.061520 0.077546 0.394958 2.049791 2.033762 -2.207329 0.046033 0.056413 0.401318 0.045871 0.056501 0.401618 0.070493 0.086708 0.402004
+TRIAL  97 3.189992 3.034039 -3.057924 2.314727 2.255307 -2.541599 0.073858 0.090205 0.451016 2.326712 2.267252 -2.694743 0.067555 0.084431 0.450957 2.341403 2.282311 -2.684849 0.046612 0.055887 0.435645 0.042705 0.049965 0.432041 0.075950 0.096496 0.453590
+TRIAL  98 3.216692 3.086509 -3.363774 2.101795 2.085886 -2.586103 0.036659 0.066298 0.414015 2.112018 2.095806 -2.656668 0.035397 0.065714 0.414006 2.129544 2.114030 -2.594945 0.026471 0.039956 0.423409 0.027570 0.036772 0.424405 0.046854 0.078884 0.412908
+TRIAL  99 3.236976 3.071408 -3.341183 2.256121 2.197760 -2.876613 0.051853 0.054163 0.440247 2.272691 2.214028 -3.076872 0.049288 0.051655 0.440162 2.282683 2.224999 -3.035095 0.039432 0.047215 0.428111 0.039420 0.048424 0.427461 0.055176 0.058103 0.446462
+TRIAL 100 3.370353 3.203295 -3.542304 2.443590 2.371553 -3.236619 0.115082 0.142939 0.440413 2.448970 2.376830 -3.232733 0.113391 0.142872 0.440358 2.454830 2.385482 -3.209151 0.100499 0.120491 0.453230 0.096346 0.114373 0.453733 0.115085 0.147350 0.439140
+===== END iSCD-MHE EXAMPLE 5 OUTPUT (v10) =====

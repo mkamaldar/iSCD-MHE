@@ -1,0 +1,17 @@
+PASS ||x_k|| < 0.181 for k <= K+1 | max <= 0.180277563773, ||x_(K+1)|| <= 0.104954324
+PASS O_{k,3}(X_k) >= 8.00079e-4 I for all windows | 
+PASS alpha_3 > 7.9829e-4 | >= 0.000798299447
+PASS gamma_3 < 72.07 | <= 72.064574
+PASS mu_w theta_3 < 0.0095 | <= 0.00948845
+PASS (55) holds for p >= 5.20e3 | right-hand side <= 5197.0428
+PASS (55) and (56) imply q_a > 1.31e3 | q_a > 1312.7784
+PASS c_e, lambda_e < 0.0466 for p = 2.5e6 | c_e <= 0.04655422, lambda_e <= 0.04656889
+PASS 1/(1+q_a) < 4e-7 for q_a = 2.5e6, which bounds ||P_1^{-1}|| and, with (29) and Q_k = I_2, ||P_{k+1-l}^{-1}|| for k >= l+1 | 1/(1+q_a) <= 3.999998401e-7
+PASS lambda_e < 0.721 for p = 1e4 | <= 0.72093517
+PASS p = q_a = 1e4: dbar < 0.0017 < 0.0139 < (1-lambda_e) r, dbar/(1-lambda_e) < r, and 1e4 exceeds the right-hand side of (55) and the bound 1.31e3 of (56) | (1-lambda_e) r >= 0.0139532
+PASS dbar < 0.0017 < 0.0476 < (1-lambda_e) r | dbar <= 0.0016373567
+PASS U_k <= r for all k: initial error 0.02 sqrt(2) < r and dbar/(1-lambda_e) < r | 0.0282843, 0.00171733
+PASS alpha_3 > Jbar(L_f,L_h) | Jbar <= 1.7326e-8
+PASS Fig. 1: first two tangent iterates are -51.9 and 268.0 after rounding | -51.892209, 267.95577
+PASS Fig. 1: factor < -3 for |x| >= 60, and the second iterate exceeds 60, thus the tangent iterates diverge | factor <= -3.5471
+16 of 16 checks pass

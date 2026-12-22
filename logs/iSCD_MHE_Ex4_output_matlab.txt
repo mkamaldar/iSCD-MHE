@@ -1,0 +1,204 @@
+
+===== BEGIN iSCD-MHE EXAMPLE 4 OUTPUT (v14) =====
+script: iSCD_MHE_Ex4_VanDerPol_v14.m
+paper: iSCD_MHE_journal_v41.tex, Example 4
+run date: 2026-12-12 18:50:25
+platform: MATLAB 9.14.0.2337262 (R2023a) Update 5 on PCWIN64
+random numbers: none (deterministic data)
+Ts = 0.02, ell = 3, rho = 20, eps = 1e-10, xbarX = 0.3, ubar = 0.05
+x_1 = [0.15; -0.1], offset = [0.08; -0.08], wbar = 0.02 sigma, vbar = 0.02 sigma, pi_0 = 0.05 sigma
+
+--- Part 1: five pairs (sigma = 1) ---
+(mu, varsigma)         Lhat  sprad(M')      L_M vtheta_3   i*  i_ub    |grad L|  kKKT sqrtJ
+bnd_dist            res/bnd  res/bnd_d (0.005, 0.0005)  2.022e-05  2.025e-05   0.0805   0.0114    3    10   1.449e-06   8.207e-06   7.514e-06  0.176521  0.192793
+(0.015, 0.0015)  6.080e-05  6.075e-05   0.2417   0.0341    4    17   4.346e-06   2.462e-05   2.254e-05  0.176516  0.192789
+(0.030, 0.0030)  1.215e-04  1.215e-04   0.4842   0.0683    4    20   8.692e-06   4.924e-05   4.508e-05  0.176509  0.192783
+(0.100, 0.0100)  4.049e-04  4.049e-04   1.6256   0.2283    4   ---   2.897e-05   1.641e-04   1.503e-04  0.176476  0.192756
+(0.500, 0.0500)  2.023e-03  2.022e-03   8.4647   1.1604    5   ---   1.447e-04   8.209e-04   7.513e-04  0.176285  0.192600
+
+--- Per-pair constants (sigma = 1) ---
+alpha_N: minimum over a grid of D^N (21 points per block); alpha_N true: along the true trajectory.
+mu         alpha_3    alpha_2 alpha_3 true alpha_2 true   delta_1     mu_w    Lhat/mu    vth3/mu     L_M/mu    L_M/Lhat
+0.005    8.001e-04  2.000e-04    8.001e-04    2.000e-04    0.2111   1.0003  4.045e-03      2.274     16.100   3.980e+03
+0.015    8.002e-04  2.000e-04    8.003e-04    2.000e-04    0.2111   1.0006  4.053e-03      2.275     16.116   3.976e+03
+0.030    8.005e-04  2.000e-04    8.006e-04    2.000e-04    0.2112   1.0009  4.050e-03      2.276     16.141   3.986e+03
+0.100    8.016e-04  2.000e-04    8.019e-04    2.001e-04    0.2112   1.0026  4.049e-03      2.283     16.256   4.014e+03
+0.500    8.080e-04  2.000e-04    8.096e-04    2.004e-04    0.2117   1.0120  4.045e-03      2.321     16.929   4.185e+03
+
+--- Gains of (gains), N = ell (sigma = 1) ---
+mu             L_f        L_h    gamma_p    gamma_w    gamma_v   vtheta_3  vth_{0,2}  psi_{p,2}
+0.005    1.800e-05  9.000e-05     71.986      0.000      0.000     0.0114        NaN     70.735
+0.015    5.400e-05  2.700e-04     72.015      0.000      0.000     0.0341        NaN     70.750
+0.030    1.080e-04  5.400e-04     72.060      0.000      0.000     0.0683        NaN     70.771
+0.100    3.600e-04  1.800e-03     72.268      0.000      0.000     0.2283        NaN     70.870
+0.500    1.800e-03  9.000e-03     73.465      0.000      0.000     1.1604        NaN     71.435
+
+--- Error of the iterates and the bound of Corollary (iterates) (sigma = 1) ---
+mu          e_k warm    e_k final ebar_k(beta) vth3*e_warm+ebar   ebar/e_final
+0.005     1.1314e-01   3.9225e-02       6.8186           6.8199          173.8
+0.015     1.1314e-01   3.9225e-02       6.8214           6.8253          173.9
+0.030     1.1314e-01   3.9224e-02       6.8256           6.8333          174.0
+0.100     1.1314e-01   3.9222e-02       6.8453           6.8712          174.5
+0.500     1.1314e-01   3.9211e-02       6.9587           7.0900          177.5
+
+--- Spectral radius of M' at the final iterate for three central-difference steps (sigma = 1) ---
+mu           step 1e-5      step 1e-6      step 1e-7
+0.005       2.0250e-05     2.0250e-05     2.0250e-05
+0.015       6.0749e-05     6.0749e-05     6.0749e-05
+0.030       1.2149e-04     1.2149e-04     1.2149e-04
+0.100       4.0490e-04     4.0490e-04     4.0490e-04
+0.500       2.0222e-03     2.0222e-03     2.0222e-03
+
+--- Hypotheses and thresholds (sigma = 1) ---
+mu       max|x_true|  max|x_warm|  max|x_iter|   all in X  vth3<1/mu_w        p_floor
+0.005         0.1803       0.2921       0.1795          1            1      5.186e+03
+0.015         0.1803       0.2921       0.1795          1            1      5.198e+03
+0.030         0.1803       0.2921       0.1795          1            1      5.226e+03
+0.100         0.1803       0.2921       0.1795          1            1      5.540e+03
+0.500         0.1803       0.2921       0.1795          1            0            ---
+p_floor: (mu_w gamma_p)^2/(1 - (mu_w vartheta_ell)^2); lambda_e < 1 if and only if mu_w vartheta_ell < 1 and p_lower > p_floor.
+
+--- Residual constants and checks (sigma = 1) ---
+mu        kappa_KKT kappa_delta  kappa_feas     sqrt(J)    delta_i*  feas res i=1 kfeas*delta_1
+0.005     1.836e-04   6.119e-04   9.178e-05   4.471e-02   5.858e-11     3.465e-06     1.938e-05
+0.015     5.507e-04   1.836e-03   2.753e-04   4.471e-02   3.205e-14     1.040e-05     5.814e-05
+0.030     1.101e-03   3.671e-03   5.507e-04   4.471e-02   2.562e-13     2.079e-05     1.163e-04
+0.100     3.671e-03   1.224e-02   1.836e-03   4.471e-02   9.486e-12     6.931e-05     3.878e-04
+0.500     1.836e-02   6.119e-02   9.178e-03   4.472e-02   2.393e-12     3.469e-04     1.943e-03
+max over the pairs of the frozen-QP stationarity residual (zero in exact arithmetic) = 2.20e-16
+max over the pairs of kappa_delta*delta_i*/kappa_KKT = 1.953e-10
+
+--- Displacements delta_{k|i} (sigma = 1) ---
+mu = 0.005 : 2.111e-01 2.896e-06 5.858e-11
+mu = 0.015 : 2.111e-01 8.689e-06 5.272e-10 3.205e-14
+mu = 0.030 : 2.112e-01 1.738e-05 2.109e-09 2.562e-13
+mu = 0.100 : 2.112e-01 5.794e-05 2.343e-08 9.486e-12
+mu = 0.500 : 2.117e-01 2.898e-04 5.850e-07 1.183e-09 2.393e-12
+
+--- Sigma sweep, (mu, varsigma) = (0.1, 0.01) ---
+sigma        |grad L|   kKKT sqrtJ        ratio   i*
+0.01       2.9362e-07   1.6415e-06       0.1789    4
+0.02       5.8715e-07   3.2829e-06       0.1788    4
+0.05       1.4672e-06   8.2073e-06       0.1788    4
+0.1        2.9321e-06   1.6415e-05       0.1786    4
+0.2        5.8552e-06   3.2829e-05       0.1784    4
+0.5        1.4575e-05   8.2072e-05       0.1776    4
+1          2.8967e-05   1.6414e-04       0.1765    4
+log-log slope of the residual = 0.9974, of the bound = 1.0000
+
+--- Part 3: Theorem (coupled_iss), (mu, varsigma) = (0.005, 0.0005), windows k = 3,...,200 ---
+X: ball of radius 0.25, r = 0.05, D = X_r: ball of radius 0.3; wbar = 1e-05, vbar = 1e-05; unit weights Q = I, R = 1
+(A1) max |x_k| over the run                 = 0.1803 (<= 0.25: 1)
+alpha_circ,N (true trajectory), N = 2, 3    = 1.9998e-04, 8.0008e-04
+L_o,N of (LO),                  N = 2, 3    = 4.6869e-04, 6.2949e-04
+alpha_N = (sqrt(alpha_circ,N) - L_o,N r)^2, N = 2, 3 = 1.9932e-04, 7.9830e-04
+gamma_p, gamma_w, gamma_v (N = ell)         = 72.0645, 0.0000, 0.0000
+(C1) vartheta_ell = 0.009485, mu_w = 1.000315, c_e = 0.046554, lambda_e = 0.046569 < 1 : 1
+threshold: lambda_e < 1 iff p_lower > 5.197037e+03; enforced p_lower = 2.5000e+06
+min over the run of lambda_min(P_{k+1-ell}) = 2.5000e+06 (>= p_lower: 1)
+pi_ell = 0.020000, V_ell = 0.028284; ebar = 1.626843e-03, dbar = 1.637356e-03, (1 - lambda_e) r = 4.767156e-02, dbar/(1 - lambda_e) = 1.717330e-03; region: 1
+max over k >= ell+1 of pi_k - e_k(xhat_{k|0}) = 0.000e+00 (<= 0 expected)
+max over k of r_k = max{Vbar_k, c_e Vbar_k + ebar} = 0.028284 (<= r: 1)
+statement (i):  max over k and i of e_k(xhat_{k|i}) = 0.0283 (<= r: 1)
+statement (ii): max over k of V_k / right-hand side of (Vk_iss) = 1.000000
+statement (iii): estimation error |x_k - xhat_k|: max = 3.5724e-04, at k = K3: 3.5709e-04
+                 right-hand side of (xk_iss):     min = 1.706792e-03, max = 2.943595e-03, at k = K3: 1.706792e-03
+                 ratio bound/error: min = 4.78, max = 612.4, at k = K3: 4.8; violations: 0
+                 window error max over k, i >= 1 of e_k(xhat_{k|i}) = 3.5725e-04; min ratio bound/window error = 4.78
+max i_* = 3, max displacement at termination = 8.7e-11
+same run without inflation: min lambda_min(P) = 1.0000; max over k and i >= 1 of e_k(xhat_{k|i}) = 1.5035e-02
+same run with p_lower = 1e4: lambda_e = 0.720935, region 1; max over k and i >= 1 of e_k(xhat_{k|i}) = 2.8029e-03; right-hand side of (xk_iss) in [5.8554e-03, 2.2012e-02]; violations: 0
+
+--- Machine-readable results (KEY name = value) ---
+KEY EX4.pair1.mu = 0.0050000000000000001
+KEY EX4.pair1.varsigma = 0.00050000000000000001
+KEY EX4.pair1.Lhat = 2.0224266764568343e-05
+KEY EX4.pair1.sprad_Mprime = 2.0250147409476238e-05
+KEY EX4.pair1.rel_diff_Lhat_sprad = 0.0012780472351418182
+KEY EX4.pair1.istar = 3
+KEY EX4.pair1.final_delta = 5.8578485043307148e-11
+KEY EX4.pair1.stationarity_residual = 1.448664500515658e-06
+KEY EX4.pair1.rhs_finite_KKT = 7.5141058350503907e-06
+KEY EX4.pair1.ratio_residual_rhs = 0.19279266652835786
+KEY EX4.pair1.max_norm_true = 0.18027756377319948
+KEY EX4.pair1.max_norm_warm = 0.29206163733020463
+KEY EX4.pair1.max_norm_iter = 0.1794983537070608
+KEY EX4.pair2.mu = 0.014999999999999999
+KEY EX4.pair2.varsigma = 0.0015
+KEY EX4.pair2.Lhat = 6.0795424312990034e-05
+KEY EX4.pair2.sprad_Mprime = 6.0748721222391672e-05
+KEY EX4.pair2.rel_diff_Lhat_sprad = 0.00076879133681495885
+KEY EX4.pair2.istar = 4
+KEY EX4.pair2.final_delta = 3.2050906424671209e-14
+KEY EX4.pair2.stationarity_residual = 4.3458973365281367e-06
+KEY EX4.pair2.rhs_finite_KKT = 2.2542275157553845e-05
+KEY EX4.pair2.ratio_residual_rhs = 0.19278876272042311
+KEY EX4.pair2.max_norm_true = 0.18027756377319948
+KEY EX4.pair2.max_norm_warm = 0.29206163733020463
+KEY EX4.pair2.max_norm_iter = 0.17949766444826309
+KEY EX4.pair3.mu = 0.029999999999999999
+KEY EX4.pair3.varsigma = 0.0030000000000000001
+KEY EX4.pair3.Lhat = 0.00012148611809806997
+KEY EX4.pair3.sprad_Mprime = 0.00012149243745035415
+KEY EX4.pair3.rel_diff_Lhat_sprad = 5.2014367451926647e-05
+KEY EX4.pair3.istar = 4
+KEY EX4.pair3.final_delta = 2.5617635747589681e-13
+KEY EX4.pair3.stationarity_residual = 8.6915062047710157e-06
+KEY EX4.pair3.rhs_finite_KKT = 4.5084423243993723e-05
+KEY EX4.pair3.ratio_residual_rhs = 0.19278290769592851
+KEY EX4.pair3.max_norm_true = 0.18027756377319948
+KEY EX4.pair3.max_norm_warm = 0.29206163733020463
+KEY EX4.pair3.max_norm_iter = 0.17949663099738791
+KEY EX4.pair4.mu = 0.10000000000000001
+KEY EX4.pair4.varsigma = 0.01
+KEY EX4.pair4.Lhat = 0.00040493405307794695
+KEY EX4.pair4.sprad_Mprime = 0.0004048965262748391
+KEY EX4.pair4.rel_diff_Lhat_sprad = 9.2682452608589162e-05
+KEY EX4.pair4.istar = 4
+KEY EX4.pair4.final_delta = 9.4858232755765622e-12
+KEY EX4.pair4.stationarity_residual = 2.8967201614911349e-05
+KEY EX4.pair4.rhs_finite_KKT = 0.000150279431958664
+KEY EX4.pair4.ratio_residual_rhs = 0.19275559693943409
+KEY EX4.pair4.max_norm_true = 0.18027756377319948
+KEY EX4.pair4.max_norm_warm = 0.29206163733020463
+KEY EX4.pair4.max_norm_iter = 0.17949181516195933
+KEY EX4.pair5.mu = 0.5
+KEY EX4.pair5.varsigma = 0.050000000000000003
+KEY EX4.pair5.Lhat = 0.002022654575453431
+KEY EX4.pair5.sprad_Mprime = 0.0020222489642542896
+KEY EX4.pair5.rel_diff_Lhat_sprad = 0.00020057431419725252
+KEY EX4.pair5.istar = 5
+KEY EX4.pair5.final_delta = 2.3931757569763222e-12
+KEY EX4.pair5.stationarity_residual = 0.00014470808820134657
+KEY EX4.pair5.rhs_finite_KKT = 0.00075134027445459292
+KEY EX4.pair5.ratio_residual_rhs = 0.1925999352375885
+KEY EX4.pair5.max_norm_true = 0.18027756377319948
+KEY EX4.pair5.max_norm_warm = 0.29206163733020463
+KEY EX4.pair5.max_norm_iter = 0.17946451467029712
+KEY EX4.part3.windows = 198
+KEY EX4.part3.max_norm_true = 0.18027756377319948
+KEY EX4.part3.alpha_circ_3 = 0.00080007996634154192
+KEY EX4.part3.alpha_3 = 0.00079830041235154608
+KEY EX4.part3.mu_w_vartheta = 0.0094884430698726901
+KEY EX4.part3.p_floor = 5197.0365437400942
+KEY EX4.part3.p_lower = 2500000
+KEY EX4.part3.c_e = 0.046554188747548464
+KEY EX4.part3.lambda_e = 0.046568852386106335
+KEY EX4.part3.V_ell = 0.028284271247461894
+KEY EX4.part3.dbar = 0.001637355663361056
+KEY EX4.part3.one_minus_lambda_r = 0.047671557380694687
+KEY EX4.part3.max_err_all_iterates = 0.028284271247461894
+KEY EX4.part3.max_err_iterates_i_ge_1 = 0.00035724866177622107
+KEY EX4.part3.rhs_xk_iss_min = 0.0017067921330562702
+KEY EX4.part3.rhs_xk_iss_max = 0.0029435945425119285
+KEY EX4.part3.min_ratio_rhs_over_err = 4.777602593583393
+KEY EX4.part3.violations = 0
+KEY EX4.floor0.pmin = 1
+KEY EX4.floor0.max_err_iterates_i_ge_1 = 0.015034700002428899
+KEY EX4.floor1e4.lambda_e = 0.72093473748951586
+KEY EX4.floor1e4.region = 1
+KEY EX4.floor1e4.max_err_iterates_i_ge_1 = 0.0028028552797681387
+KEY EX4.floor1e4.rhs_xk_iss_min = 0.0058554414937222882
+KEY EX4.floor1e4.rhs_xk_iss_max = 0.022011536136491962
+KEY EX4.floor1e4.violations = 0
+===== END iSCD-MHE EXAMPLE 4 OUTPUT (v14) =====
